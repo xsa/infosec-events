@@ -11,24 +11,6 @@ List of past and future {cyber,info}sec related events. Feel free to contribute 
 
 | Event Name | Date(s) | Location | Social | Free
 | ---------- | ------- | -------- | ------- | :--------:
-| [Power of Community](https://powerofcommunity.net/) | Nov 12-13, 2026 | Seoul 🇰🇷 | [@POC_Crew](https://twitter.com/POC_Crew) | N |
-| [BSidesBerlin](https://bsides.berlin) | Nov 13, 2026 | Berlin 🇩🇪 | [@SidesBer](https://x.com/SidesBer) | N |
-| [GreHack](https://grehack.fr/) | Nov 13, 2026 | Grenoble 🇫🇷 | [@GrehackConf](https://twitter.com/GrehackConf) | N
-| [BSidesDelaware](https://www.bsidesdelaware.com/) | Nov 13-14, 2026 | Newark (DE) 🇺🇸 | - | N |
-| [BSidesPerth](https://bsidesperth.com.au/) | Nov 13-14, 2026 | Perth (WA) 🇦🇺 | [@bsidesperth@infosec.exchange](https://infosec.exchange/@bsidesperth) | N |
-| [BSidesQuerétaro](https://bsidesqueretaro.org.mx/) | Nov 13-14, 2026 | Santiago de Querétaro 🇲🇽  | [@BSidesQueretaro](https://twitter.com/bsidesqueretaro) | N |
-| [DEATHCon](https://deathcon.io) | Nov 13-14, 2026 | Multiple Locations | [@DEATHCon@infosec.exchange](https://infosec.exchange/@DEATHCon) | N |
-| [Queen City Conference](https://queencitycon.org/) | Nov 13-15, 2026 | Cincinnati (OH) 🇺🇸 | [@QC_con](https://twitter.com/QC_con) | N |
-| [Burning River Cyber Con](https://burningrivercybercon.com) | Nov 14, 2026 | Cleveland (OH) 🇺🇸 | [@BurningRiverCon](https://x.com/BurningRiverCon) | N |
-| [Open Hacking Guatemala](https://openhacking.gt/) | Nov 14, 2026 | Quetzaltenango 🇬🇹 | - | N |
-| [Objective by the Sea](https://objectivebythesea.org) | Nov 15-20, 2026 | Hawaii (HI) 🇺🇸 | [@objective_see](https://twitter.com/objective_see) | N
-| [SuriCon](https://www.suricon.net) | Nov 18-20, 2026 | Lisbon 🇵🇹 | [@suricata@infosec.exchange](https://infosec.exchange/@suricata) | N |
-| [BSidesOttawa](https://bsidesottawa.ca/) | Nov 19-20, 2026 | Ottawa (ON) 🇨🇦 | [@bsidesottawa](http://twitter.com/bsidesottawa) | N |
-| [Hardwear.io Netherlands](https://hardwear.io/nl-2026/) | Nov 19-20, 2026 | Amsterdam 🇳🇱 | [@hardwear_io](https://x.com/hardwear_io) | N |
-| [CYBERWARCON](https://www.cyberwarcon.com/) | Nov 20, 2026 | Arlington (VA) 🇺🇸 | [@cyberwarcon.bsky.social](https://bsky.app/profile/cyberwarcon.bsky.social) | N |
-| [Guild Con](https://guildcon.hackersguildpgh.com/) | Nov 21, 2026 | Pittsburgh (PA) 🇺🇸 | [@HackersGuildPGH](https://x.com/hackersguildpgh) | N |
-| [Cyb'Air Sud](https://cybair-sud.fr/pages/ed_2026.html) | Nov 24, 2026 | Salon-de-Provence 🇫🇷 | - | N |
-| [BSidesAberystwyth](https://bsidesaberystwyth.org) | Nov 21, 2026 | Aberystwyth 🏴󠁧󠁢󠁷󠁬󠁳󠁿 | - | N |
 | [Black Hat MEA](https://blackhatmea.com) | Dec 1-3, 2026 | Riyadh 🇸🇦 | [@BlackHatEvents](https://twitter.com/BlackHatEvents) | N
 | [BSidesCapeTown](https://bsidescapetown.co.za/) | Dec 5, 2026 | Cape Town 🇿🇦 | [@BSidesCapeTown](https://x.com/BSidesCapeTown) | N |
 | [BSidesDresden](https://bsidesdresden.com/) | Dec 5, 2026 | Dresden 🇩🇪 | [@bsidesdresden](https://x.com/bsidesdresden) | N |
