@@ -11,9 +11,6 @@ List of past and future {cyber,info}sec related events. Feel free to contribute 
 
 | Event Name | Date(s) | Location | Social | Free
 | ---------- | ------- | -------- | ------- | :--------:
-| [Black Hat MEA](https://blackhatmea.com) | Dec 1-3, 2026 | Riyadh 🇸🇦 | [@BlackHatEvents](https://twitter.com/BlackHatEvents) | N
-| [BSidesCapeTown](https://bsidescapetown.co.za/) | Dec 5, 2026 | Cape Town 🇿🇦 | [@BSidesCapeTown](https://x.com/BSidesCapeTown) | N |
-| [BSidesDresden](https://bsidesdresden.com/) | Dec 5, 2026 | Dresden 🇩🇪 | [@bsidesdresden](https://x.com/bsidesdresden) | N |
 | [Black Hat Europe](https://www.blackhat.com/eu-26/) | Dec 7-10, 2026 | London 🇬🇧 | [@BlackHatEvents](https://twitter.com/BlackHatEvents) | N
 | [PasswordsCon](https://passwordscon.org/) | Dec 7-10, 2026 | Cork 🇮🇪 | [@passwordscon@infosec.exchange](https://infosec.exchange/@passwordscon) | Y |
 | [BSidesPhiladelphia](https://bsidesphilly.org/) | Dec 11, 2026 | Philadelphia (PA) 🇺🇸 | [@BSidesPhilly](https://x.com/BSidesPhilly) | N |
