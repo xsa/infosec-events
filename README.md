@@ -51,6 +51,7 @@ List of past and future {cyber,info}sec related events. Feel free to contribute 
 | [Take the Con](https://takethecon.org) | Apr 28-29, 2027 | Huntsville (AL) 🇺🇸 | [@TakeTheConConf](https://x.com/TakeTheConConf) | N |
 | [THCon](https://thcon.party/) | Apr 29-30, 2027 | Toulouse 🇫🇷 | [@ToulouseHacking](https://x.com/ToulouseHacking) | N |
 | [MinuteCon](https://minutecon.org/) | Apr 30 - May 1, 2027 | Boston (MA) 🇺🇸 | [@minutecon@infosec.exchange](https://infosec.exchange/@minutecon) | N |
+| [Nullcon New York](https://nullcon.net/event/nullcon-new-york-2027/) | May 6-7, 2027 | New York (NY) 🇺🇸 | [@nullcon](https://x.com/nullcon) | N |
 | [NorthSec](https://nsec.io/) | May 13-14, 2027 | Montreal (QC) 🇨🇦 | [@NorthSec@infosec.exchange](https://infosec.exchange/@NorthSec) | N |
 | [OffensiveCon](https://www.offensivecon.org/) | May 21-22, 2027 | Berlin 🇩🇪 | [@offensivecon@mastodon.social](https://mastodon.social/@offensivecon) | N |
 | [SSTIC](https://www.sstic.org/) | Jun 2-4, 2027 | Rennes 🇫🇷 | [@sstic@infosec.exchange](https://infosec.exchange/@sstic) | N |
