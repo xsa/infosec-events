@@ -16,6 +16,7 @@ import sys
 import uuid
 import argparse
 import glob
+from collections import Counter
 from datetime import datetime, date, timedelta
 from pathlib import Path
 
@@ -57,18 +58,16 @@ def parse_dates(date_str: str):
     sm = MONTHS.get(m.group("sm").lower())
     if not sm:
         return None, None
-    sd = int(m.group("sd"))
-    start = date(year, sm, sd)
-
-    if m.group("ed"):
-        em = MONTHS.get((m.group("em") or m.group("sm")).lower())
-        ed = int(m.group("ed"))
-        end = date(year, em, ed)
-    else:
-        end = start
-
-    # ICS DTEND for all-day events is exclusive
-    return start, end + timedelta(days=1)
+    em = MONTHS.get(m.group("em").lower()) if m.group("em") else sm
+    if not em:
+        return None, None
+    try:
+        start = date(year, sm, int(m.group("sd")))
+        end = date(year, em, int(m.group("ed"))) if m.group("ed") else start
+        # ICS DTEND for all-day events is exclusive
+        return start, end + timedelta(days=1)
+    except (ValueError, OverflowError):
+        return None, None
 
 
 # ---------------------------------------------------------------------------
@@ -190,8 +189,30 @@ def now_utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
-def event_to_vevent(ev: dict, dtstamp: str) -> str:
-    uid = str(uuid.uuid5(uuid.NAMESPACE_URL, ev["url"] or ev["name"] + ev["date_raw"]))
+def edition_key(ev: dict) -> tuple:
+    series = ("url", ev["url"]) if ev["url"] else ("name", ev["name"])
+    return ev["dtstart"].year, series
+
+
+# All upcoming editions at migration start in 2027. Keep this year fixed:
+# a later year's edition must not inherit the old URL-only UID.
+LEGACY_UID_YEAR = 2027
+EDITION_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://xsa.github.io/infosec-events/")
+
+
+def edition_uid(ev: dict, key: tuple, shared: bool, occurrences: Counter) -> uuid.UUID:
+    if key[0] == LEGACY_UID_YEAR and ev["url"] and not shared:
+        return uuid.uuid5(uuid.NAMESPACE_URL, ev["url"])
+    if shared:
+        # No first-row winner: distinguish same-year editions by their visible fields.
+        key += (ev["dtstart"].isoformat(), ev["dtend"].isoformat(), ev["name"], ev["location"])
+        # Repeated equivalent rows have no distinguishing fields beyond multiplicity.
+        occurrences[key] += 1
+        key += (occurrences[key],)
+    return uuid.uuid5(EDITION_NAMESPACE, repr(key))
+
+
+def event_to_vevent(ev: dict, dtstamp: str, uid: uuid.UUID) -> str:
     lines = [
         "BEGIN:VEVENT",
         f"UID:{uid}",
@@ -209,7 +230,7 @@ def event_to_vevent(ev: dict, dtstamp: str) -> str:
     return "\r\n".join(lines)
 
 
-def build_ics(events: list) -> str:
+def build_ics(events: list, *, after=None) -> str:
     dtstamp = now_utc()
     parts = [
         "BEGIN:VCALENDAR",
@@ -221,8 +242,13 @@ def build_ics(events: list) -> str:
         "X-WR-CALDESC:Cyber/InfoSec conferences and events — https://xsa.github.io/infosec-events/",
         "X-WR-TIMEZONE:UTC",
     ]
+    counts = Counter(map(edition_key, events))
+    occurrences = Counter()
     for ev in events:
-        parts.append(event_to_vevent(ev, dtstamp))
+        if after is None or ev["dtend"] > after:
+            key = edition_key(ev)
+            uid = edition_uid(ev, key, counts[key] > 1, occurrences)
+            parts.append(event_to_vevent(ev, dtstamp, uid))
     parts.append("END:VCALENDAR")
     return "\r\n".join(parts) + "\r\n"
 
@@ -239,7 +265,7 @@ def main():
                         help="Only include events from today onwards")
     args = parser.parse_args()
 
-    files = args.files or sorted(glob.glob("*.md"))
+    files = sorted(args.files or glob.glob("*.md"), key=lambda f: (Path(f).name != "README.md", f))
 
     all_events = []
     for f in files:
@@ -251,19 +277,17 @@ def main():
         print(f"  {p.name}: {len(evs)} events", file=sys.stderr)
         all_events.extend(evs)
 
-    if args.future_only:
-        today = date.today()
-        all_events = [e for e in all_events if e["dtend"] > today]
-
     # Sort by start date
     all_events.sort(key=lambda e: e["dtstart"])
 
-    ics_content = build_ics(all_events)
+    after = date.today() if args.future_only else None
+    ics_content = build_ics(all_events, after=after)
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(ics_content, encoding="utf-8")
-    print(f"\nWrote {len(all_events)} events to {out_path}", file=sys.stderr)
+    count = len(all_events) if after is None else sum(e["dtend"] > after for e in all_events)
+    print(f"\nWrote {count} events to {out_path}", file=sys.stderr)
 
 
 if __name__ == "__main__":
